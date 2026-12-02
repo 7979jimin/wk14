@@ -1,0 +1,1850 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Starting a Recycling Project — 10-Min English Lab</title>
+  <style>
+    :root {
+      --bg: #f3f7f4;
+      --surface: #ffffff;
+      --surface-soft: #f8fbf9;
+      --primary: #1f7a53;
+      --primary-dark: #155c3d;
+      --primary-light: #e3f4eb;
+      --accent: #2563eb;
+      --accent-light: #e8f0fe;
+      --warn: #d97706;
+      --warn-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce5df;
+      --radius: 16px;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 48px;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 12px 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .pill-btn.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .timer-box {
+      background: #0f172a;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-box button {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .timer-box button:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 920px;
+      margin: 20px auto 0;
+      padding: 0 16px;
+    }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .step-tab {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .step-tab:hover {
+      border-color: var(--primary);
+    }
+
+    .step-tab.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(31, 122, 83, 0.25);
+    }
+
+    .step-tab.done:not(.active) {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .step-num {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      opacity: 0.85;
+    }
+
+    .step-name {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .stage-panel {
+      display: none;
+      animation: fadeIn 0.22s ease;
+    }
+
+    .stage-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .stage-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stage-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    h2 {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .ko-hint {
+      color: #475569;
+      font-size: 13.5px;
+      transition: opacity 0.15s ease;
+    }
+
+    body.hide-ko .ko-hint {
+      display: none !important;
+    }
+
+    /* Stage 1: Reading Passage */
+    .passage-box {
+      background: #fffdf2;
+      border: 1px solid #f2e4a8;
+      border-left: 5px solid #eab308;
+      border-radius: 12px;
+      padding: 20px 22px;
+      font-size: 17.5px;
+      line-height: 1.9;
+      color: #1e293b;
+      margin-bottom: 18px;
+    }
+
+    .expr-chip {
+      display: inline;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 7px;
+      border-bottom: 2px solid var(--primary);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .expr-chip:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .expr-chip.selected {
+      background: var(--accent);
+      color: #fff;
+      border-bottom-color: #1d4ed8;
+    }
+
+    .expr-chip.explored::after {
+      content: " ✓";
+      font-size: 13px;
+    }
+
+    .expr-progress-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .expr-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-tag {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    .mini-tag.explored {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .detail-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--primary);
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .detail-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .detail-word {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .detail-form {
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--warn-light);
+      color: #92400e;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .detail-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .detail-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* Stage 2: Matching */
+    .match-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .match-col-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .match-item {
+      background: var(--surface-soft);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-size: 14.5px;
+      text-align: left;
+    }
+
+    .match-item.expr {
+      font-weight: 800;
+      color: var(--text);
+      font-size: 15.5px;
+    }
+
+    .match-item:hover:not(.matched) {
+      border-color: var(--accent);
+      background: var(--accent-light);
+    }
+
+    .match-item.selected {
+      border-color: var(--accent);
+      background: var(--accent-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .match-item.matched {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      cursor: default;
+    }
+
+    .match-item.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    /* Stage 3: Cloze */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 14px;
+      background: var(--surface-soft);
+      border: 1.5px dashed var(--primary);
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .bank-chip {
+      background: #fff;
+      border: 1.5px solid var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 14.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bank-chip:hover:not(:disabled) {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .bank-chip.selected {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .bank-chip.used {
+      opacity: 0.4;
+      text-decoration: line-through;
+    }
+
+    .cloze-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cloze-item {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .cloze-item.correct {
+      border-color: var(--primary);
+      background: #f2fbf6;
+    }
+
+    .cloze-item.incorrect {
+      border-color: var(--danger);
+      background: #fff5f5;
+    }
+
+    .cloze-sentence {
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .blank-slot {
+      display: inline-block;
+      min-width: 128px;
+      padding: 2px 12px;
+      margin: 0 4px;
+      border-bottom: 2.5px solid var(--accent);
+      background: #fff;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 800;
+      color: var(--accent);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .blank-slot.active-blank {
+      background: var(--accent-light);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .blank-slot.filled {
+      color: var(--primary-dark);
+      border-bottom-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .cloze-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .feedback-text {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .feedback-text.ok { color: var(--primary-dark); }
+    .feedback-text.err { color: var(--danger); }
+
+    /* Stage 4: Situation Choice & Writing */
+    .sub-section {
+      margin-bottom: 24px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .quiz-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .choice-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      text-align: left;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14.5px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .choice-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .choice-btn.correct {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .starter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+
+    .starter-btn {
+      background: var(--accent-light);
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .starter-btn:hover {
+      background: #dbeafe;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 118px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: inherit;
+      font-size: 15.5px;
+      line-height: 1.6;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(31, 122, 83, 0.12);
+    }
+
+    .badge-tracker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .used-badge {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: #f1f5f9;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+    }
+
+    .used-badge.detected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      transform: scale(1.03);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-outline {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Summary */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .written-preview {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      white-space: pre-wrap;
+      font-size: 15px;
+      margin-top: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 700px) {
+      .stepper {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+      }
+      .step-tab {
+        padding: 8px 4px;
+      }
+      .step-name {
+        font-size: 11px;
+      }
+      .detail-grid,
+      .match-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 18px 15px;
+      }
+      .passage-box {
+        font-size: 16px;
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">♻️</div>
+        <div>
+          <div class="brand-title">Starting a Recycling Project</div>
+          <div class="brand-sub">Grade 8 EFL (A2–B1) · 6 Target Expressions · 10-Min Lab</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button id="koToggleBtn" class="pill-btn active" type="button">
+          🇰🇷 한국어 힌트 ON
+        </button>
+        <div class="timer-box" title="10분 수업 활동 타이머">
+          ⏱️ <span id="timerDisplay">10:00</span>
+          <button id="timerToggleBtn" type="button">일시정지</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 5-Step Navigation -->
+    <nav class="stepper" aria-label="Activity Steps">
+      <button class="step-tab active" data-step="1" type="button">
+        <span class="step-num">Step 1</span>
+        <span class="step-name">읽기·탐색</span>
+      </button>
+      <button class="step-tab" data-step="2" type="button">
+        <span class="step-num">Step 2</span>
+        <span class="step-name">의미 매칭</span>
+      </button>
+      <button class="step-tab" data-step="3" type="button">
+        <span class="step-num">Step 3</span>
+        <span class="step-name">빈칸 채우기</span>
+      </button>
+      <button class="step-tab" data-step="4" type="button">
+        <span class="step-num">Step 4</span>
+        <span class="step-name">직접 쓰기</span>
+      </button>
+      <button class="step-tab" data-step="5" type="button">
+        <span class="step-num">Result</span>
+        <span class="step-name">학습 결과</span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: READ & DISCOVER -->
+    <section id="step-1" class="stage-panel active">
+      <div class="card">
+        <div class="stage-header">
+          <div>
+            <span class="stage-badge">STEP 1 · 약 2분</span>
+            <h2>Read & Discover the 6 Target Expressions</h2>
+            <p class="subtitle">
+              Read the passage and click each highlighted expression to see its meaning and example.
+              <span class="ko-hint"><br>지문을 읽고 초록색으로 표시된 6개 핵심 표현을 모두 클릭해 뜻과 예문을 확인해 보세요.</span>
+            </p>
+          </div>
+          <button id="listenPassageBtn" class="pill-btn" type="button">🔊 지문 전체 듣기</button>
+        </div>
+
+        <div class="passage-box" id="passageBox">
+          A group of students wanted to
+          <span class="expr-chip" data-id="find_out">find out</span>
+          how much waste their school produced each day. They decided to
+          <span class="expr-chip" data-id="set_up">set up</span>
+          recycling boxes for paper and plastic. They also asked classmates to
+          <span class="expr-chip" data-id="sort_out">sort out</span>
+          their waste carefully. At first, many students did not
+          <span class="expr-chip" data-id="pay_attention_to">pay attention to</span>
+          the recycling signs, so the team
+          <span class="expr-chip" data-id="come_up_with">came up with</span>
+          a simple points game. With more students joining the project, the team was able to
+          <span class="expr-chip" data-id="carry_out">carry out</span>
+          the plan for an entire month.
+        </div>
+
+        <div class="expr-progress-row">
+          <div class="expr-pills" id="exprChecklist"></div>
+          <div style="font-size: 13.5px; font-weight: 700; color: var(--primary-dark);">
+            탐색 완료: <span id="exploredCount">0</span> / 6
+          </div>
+        </div>
+
+        <div id="detailCard" class="detail-card">
+          <div style="color: var(--muted); font-size: 14.5px; text-align: center; padding: 10px 0;">
+            👆 위 지문에서 강조된 표현을 클릭하면 뜻과 예문이 여기에 나타납니다.
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <span class="ko-hint" style="font-size: 13px;">팁: 6개 표현을 모두 확인한 뒤 다음 단계로 넘어가면 더 쉬워요!</span>
+          <button class="btn btn-primary" onclick="goToStep(2)" type="button">Step 2: 의미 매칭으로 이동 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 2: MEANING MATCH -->
+    <section id="step-2" class="stage-panel">
+      <div class="card">
+        <div class="stage-header">
+          <div>
+            <span class="stage-badge">STEP 2 · 약 2분</span>
+            <h2>Match Each Expression to Its Meaning</h2>
+            <p class="subtitle">
+              Click one expression on the left, then click its matching meaning on the right.
+              <span class="ko-hint"><br>왼쪽에서 표현을 하나 고른 뒤, 오른쪽에서 알맞은 뜻을 클릭해 짝을 맞춰 보세요.</span>
+            </p>
+          </div>
+          <div style="font-size: 14px; font-weight: 800; color: var(--primary-dark);">
+            완료: <span id="matchScore">0</span> / 6
+          </div>
+        </div>
+
+        <div class="match-grid">
+          <div class="match-col">
+            <div class="match-col-title">Target Expressions (6)</div>
+            <div id="matchLeft" class="match-col"></div>
+          </div>
+          <div class="match-col">
+            <div class="match-col-title">Meanings</div>
+            <div id="matchRight" class="match-col"></div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="goToStep(1)" type="button">← Step 1</button>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline" id="resetMatchBtn" type="button">다시 섞기</button>
+            <button class="btn btn-primary" onclick="goToStep(3)" type="button">Step 3: 빈칸 채우기 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: CONTEXT CLOZE -->
+    <section id="step-3" class="stage-panel">
+      <div class="card">
+        <div class="stage-header">
+          <div>
+            <span class="stage-badge">STEP 3 · 약 3분</span>
+            <h2>Complete the Eco-Club Notes</h2>
+            <p class="subtitle">
+              Select an expression from the word bank and click a blank to fill it in.
+              <span class="ko-hint"><br>단어 상자에서 알맞은 표현을 고른 뒤 문장의 빈칸을 클릭해 채워 보세요. (빈칸을 다시 클릭하면 지울 수 있어요)</span>
+            </p>
+          </div>
+          <div style="font-size: 14px; font-weight: 800; color: var(--primary-dark);">
+            정답: <span id="clozeScore">0</span> / 6
+          </div>
+        </div>
+
+        <div class="word-bank" id="wordBank"></div>
+        <div class="cloze-list" id="clozeList"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="goToStep(2)" type="button">← Step 2</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline" id="checkClozeBtn" type="button">정답 확인하기 ✓</button>
+            <button class="btn btn-primary" onclick="goToStep(4)" type="button">Step 4: 직접 쓰기 →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 4: APPLY & WRITE -->
+    <section id="step-4" class="stage-panel">
+      <div class="card">
+        <div class="stage-header">
+          <div>
+            <span class="stage-badge">STEP 4 · 약 3분</span>
+            <h2>Use the Expressions Yourself!</h2>
+            <p class="subtitle">
+              Choose the best expression for each situation, then write your own short eco-plan.
+              <span class="ko-hint"><br>상황에 맞는 표현을 고른 뒤, 배운 표현을 2개 이상 사용해 나만의 짧은 친환경 계획을 영어로 써 보세요.</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Part A: Situation Quiz -->
+        <div class="sub-section">
+          <h3 style="font-size: 16.5px; margin-bottom: 10px;">Part A. Real-Life Situations (3 Questions)</h3>
+          <div id="situationQuiz"></div>
+        </div>
+
+        <!-- Part B: Guided Writing -->
+        <div class="sub-section">
+          <h3 style="font-size: 16.5px; margin-bottom: 4px;">Part B. My Mini Eco-Plan (Write 2–3 Sentences)</h3>
+          <p class="subtitle">
+            Imagine you are starting a green project at your school or home. Use at least <strong>2 target expressions</strong>!
+            <span class="ko-hint"><br>학교나 집에서 친환경 프로젝트를 시작한다고 상상해 보세요. 아래 문장 시작 도우미를 클릭해 활용할 수도 있습니다.</span>
+          </p>
+
+          <div class="starter-row" id="starterRow">
+            <button class="starter-btn" type="button" data-starter="First, our class wants to find out ">+ First, our class wants to find out ...</button>
+            <button class="starter-btn" type="button" data-starter="We will set up ">+ We will set up ...</button>
+            <button class="starter-btn" type="button" data-starter="Everyone should sort out ">+ Everyone should sort out ...</button>
+            <button class="starter-btn" type="button" data-starter="To help students pay attention to ">+ To help students pay attention to ...</button>
+            <button class="starter-btn" type="button" data-starter="I came up with a fun idea to ">+ I came up with a fun idea to ...</button>
+            <button class="starter-btn" type="button" data-starter="Together, we can carry out ">+ Together, we can carry out ...</button>
+          </div>
+
+          <textarea id="writingInput" placeholder="Example: First, I want to find out how many plastic bottles our class uses. Then we can set up a clean bottle box and carry out our plan for a month!"></textarea>
+
+          <div style="margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--muted);">
+            내 글에서 자동 감지된 목표 표현 (시제 변화 포함):
+          </div>
+          <div class="badge-tracker" id="writingBadges"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="goToStep(3)" type="button">← Step 3</button>
+          <button class="btn btn-primary" onclick="goToStep(5)" type="button">학습 결과 보기 🎉</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 5: SUMMARY -->
+    <section id="step-5" class="stage-panel">
+      <div class="card">
+        <div class="stage-header">
+          <div>
+            <span class="stage-badge">COMPLETE!</span>
+            <h2>Great Job! Activity Summary</h2>
+            <p class="subtitle">
+              Review your progress on the 6 target expressions from <em>Starting a Recycling Project</em>.
+              <span class="ko-hint"><br>10분 영어 활동이 완료되었습니다! 오늘 학습한 6개 표현과 내가 작성한 문장을 확인해 보세요.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="summary-grid">
+          <div class="stat-box">
+            <div class="stat-num" id="sumExplored">0/6</div>
+            <div class="stat-label">Step 1 표현 탐색</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="sumPractice">0/15</div>
+            <div class="stat-label">Step 2–4 연습 점수</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" id="sumUsed">0/6</div>
+            <div class="stat-label">직접 사용한 표현</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 16px;">
+          <div style="font-size: 14px; font-weight: 800; margin-bottom: 8px;">6 Target Expressions Quick Review</div>
+          <div id="summaryVocabList" style="display: grid; gap: 8px;"></div>
+        </div>
+
+        <div>
+          <div style="font-size: 14px; font-weight: 800;">My Mini Eco-Plan</div>
+          <div id="summaryWriting" class="written-preview"></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="goToStep(4)" type="button">← 수정하러 가기</button>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline" id="copySummaryBtn" type="button">📋 결과 복사하기</button>
+            <button class="btn btn-primary" id="restartAllBtn" type="button">🔄 처음부터 다시하기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // =========================================================
+    // 1. Core Data (All 6 Target Expressions + Context)
+    // =========================================================
+    const EXPRESSIONS = [
+      {
+        id: "find_out",
+        base: "find out",
+        textForm: "find out",
+        enMeaning: "to get information or discover a fact",
+        koMeaning: "알아내다, 발견하다",
+        example: "Let's find out what time the school library closes.",
+        koExample: "학교 도서관이 몇 시에 문을 닫는지 알아보자.",
+        regex: /\b(find|finds|found|finding)\s+out\b/i
+      },
+      {
+        id: "set_up",
+        base: "set up",
+        textForm: "set up",
+        enMeaning: "to place, arrange, or start something so it is ready to use",
+        koMeaning: "설치하다, 마련하다, 세우다",
+        example: "We set up two tables near the entrance for the book fair.",
+        koExample: "우리는 도서전을 위해 입구 근처에 테이블 두 개를 설치했다.",
+        regex: /\b(set|sets|setting)\s+up\b/i
+      },
+      {
+        id: "sort_out",
+        base: "sort out",
+        textForm: "sort out",
+        enMeaning: "to separate things into groups or organize them neatly",
+        koMeaning: "분류하다, 정리하다",
+        example: "Please sort out your old clothes before donating them.",
+        koExample: "기부하기 전에 헌 옷을 종류별로 분류해 주세요.",
+        regex: /\b(sort|sorts|sorted|sorting)\s+out\b/i
+      },
+      {
+        id: "pay_attention_to",
+        base: "pay attention to",
+        textForm: "pay attention to",
+        enMeaning: "to watch, listen to, or think about something carefully",
+        koMeaning: "~에 주의를 기울이다, 신경 쓰다",
+        example: "Please pay attention to the safety rules in the science lab.",
+        koExample: "과학실 안전 수칙에 주의를 기울여 주세요.",
+        regex: /\b(pay|pays|paid|paying)\s+attention\s+to\b/i
+      },
+      {
+        id: "come_up_with",
+        base: "come up with",
+        textForm: "came up with (과거형)",
+        enMeaning: "to think of a new idea, plan, or solution",
+        koMeaning: "(아이디어·계획을) 떠올리다, 생각해 내다",
+        example: "Jimin came up with a clever slogan for our poster.",
+        koExample: "지민이는 우리 포스터를 위한 멋진 표어를 떠올렸다.",
+        regex: /\b(come|comes|came|coming)\s+up\s+with\b/i
+      },
+      {
+        id: "carry_out",
+        base: "carry out",
+        textForm: "carry out",
+        enMeaning: "to do and complete a plan, task, or project",
+        koMeaning: "(계획·과제를) 실행하다, 수행하다",
+        example: "Our team worked hard to carry out the survey on time.",
+        koExample: "우리 팀은 설문 조사를 제때 실행하기 위해 열심히 일했다.",
+        regex: /\b(carry|carries|carried|carrying)\s+out\b/i
+      }
+    ];
+
+    const PASSAGE_TEXT =
+      "A group of students wanted to find out how much waste their school produced each day. " +
+      "They decided to set up recycling boxes for paper and plastic. " +
+      "They also asked classmates to sort out their waste carefully. " +
+      "At first, many students did not pay attention to the recycling signs, so the team came up with a simple points game. " +
+      "With more students joining the project, the team was able to carry out the plan for an entire month.";
+
+    const CLOZE_ITEMS = [
+      {
+        id: "c1",
+        before: "Before we start the campaign, we want to",
+        after: "how many paper cups students throw away every week.",
+        answer: "find_out",
+        koHint: "매주 종이컵이 얼마나 버려지는지 '알아내다'",
+        explain: "정보나 사실을 조사해서 알아내는 문맥이므로 'find out'이 알맞습니다."
+      },
+      {
+        id: "c2",
+        before: "Our club will",
+        after: "a small booth in the hallway to collect used batteries.",
+        answer: "set_up",
+        koHint: "복도에 작은 부스를 '설치하다'",
+        explain: "부스나 상자 등을 사용할 수 있게 설치·마련할 때 'set up'을 씁니다."
+      },
+      {
+        id: "c3",
+        before: "After lunch, everyone should",
+        after: "cans, bottles, and paper into different bins.",
+        answer: "sort_out",
+        koHint: "캔, 병, 종이를 다른 통에 '분류하다'",
+        explain: "물건을 종류별로 나누어 분류하는 상황이므로 'sort out'이 알맞습니다."
+      },
+      {
+        id: "c4",
+        before: "If you don't",
+        after: "the labels on the bins, recycling becomes difficult.",
+        answer: "pay_attention_to",
+        koHint: "쓰레기통의 안내 문구에 '주의를 기울이다'",
+        explain: "안내 표시나 설명을 주의 깊게 보는 문맥에는 'pay attention to'가 자연스럽습니다."
+      },
+      {
+        id: "c5",
+        before: "We need to",
+        after: "a fun reward so more students join our eco-challenge.",
+        answer: "come_up_with",
+        koHint: "재미있는 보상 아이디어를 '생각해 내다'",
+        explain: "새로운 아이디어나 해결책을 떠올릴 때 'come up with'을 사용합니다."
+      },
+      {
+        id: "c6",
+        before: "With our teacher's help, we can",
+        after: "this green project until the end of the semester.",
+        answer: "carry_out",
+        koHint: "이 친환경 프로젝트를 학기 말까지 '실행하다'",
+        explain: "세운 계획이나 프로젝트를 실제로 진행하고 완수할 때 'carry out'을 씁니다."
+      }
+    ];
+
+    const SITUATION_QUIZ = [
+      {
+        id: "q1",
+        prompt: "1. Mina thought of a brand-new idea for a recycling poster contest. Which sentence fits best?",
+        koPrompt: "미나가 재활용 포스터 대회를 위한 새로운 아이디어를 떠올렸습니다.",
+        options: [
+          { text: "Mina came up with a great idea for the contest.", correct: true },
+          { text: "Mina sorted out a great idea for the contest.", correct: false },
+          { text: "Mina set up a great idea for the contest.", correct: false }
+        ],
+        explain: "아이디어를 떠올리다는 'come up with' (과거형: came up with)입니다."
+      },
+      {
+        id: "q2",
+        prompt: "2. The science teacher is explaining an important experiment, but Junho is looking out the window.",
+        koPrompt: "과학 선생님이 중요한 실험을 설명하시는데 준호가 창밖을 보고 있습니다.",
+        options: [
+          { text: "Junho is not carrying out the teacher.", correct: false },
+          { text: "Junho is not paying attention to the teacher.", correct: true },
+          { text: "Junho is not finding out the teacher.", correct: false }
+        ],
+        explain: "수업이나 사람에게 집중하다/주의를 기울이다는 'pay attention to'입니다."
+      },
+      {
+        id: "q3",
+        prompt: "3. Last month, the student council successfully completed their 'No Plastic Day' plan.",
+        koPrompt: "지난달 학생회는 '플라스틱 없는 날' 계획을 성공적으로 실행했습니다.",
+        options: [
+          { text: "The student council carried out their plan successfully.", correct: true },
+          { text: "The student council found out their plan successfully.", correct: false },
+          { text: "The student council paid attention to their plan successfully.", correct: false }
+        ],
+        explain: "계획을 실행하고 완수하다는 'carry out' (과거형: carried out)입니다."
+      }
+    ];
+
+    // =========================================================
+    // 2. App State
+    // =========================================================
+    const state = {
+      step: 1,
+      explored: new Set(),
+      matched: new Set(),
+      selectedLeft: null,
+      selectedRight: null,
+      selectedBankId: null,
+      activeBlankId: null,
+      clozeAnswers: {}, // clozeId -> exprId
+      clozeChecked: false,
+      clozeCorrectCount: 0,
+      quizAnswers: {}, // qId -> optionIndex
+      writingText: "",
+      detectedExprs: new Set(),
+      secondsLeft: 600,
+      timerRunning: true
+    };
+
+    // =========================================================
+    // 3. Utility Functions
+    // =========================================================
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("이 브라우저에서는 음성 듣기를 지원하지 않습니다.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getExprById(id) {
+      return EXPRESSIONS.find((e) => e.id === id);
+    }
+
+    // =========================================================
+    // 4. Timer & Korean Hint Toggle
+    // =========================================================
+    function updateTimerUI() {
+      const m = String(Math.floor(state.secondsLeft / 60)).padStart(2, "0");
+      const s = String(state.secondsLeft % 60).padStart(2, "0");
+      document.getElementById("timerDisplay").textContent = `${m}:${s}`;
+    }
+
+    setInterval(() => {
+      if (!state.timerRunning) return;
+      if (state.secondsLeft > 0) {
+        state.secondsLeft--;
+        updateTimerUI();
+        if (state.secondsLeft === 0) {
+          showToast("⏰ 10분이 지났어요! 천천히 마무리해 보세요.");
+        }
+      }
+    }, 1000);
+
+    document.getElementById("timerToggleBtn").addEventListener("click", (e) => {
+      state.timerRunning = !state.timerRunning;
+      e.target.textContent = state.timerRunning ? "일시정지" : "계속";
+    });
+
+    document.getElementById("koToggleBtn").addEventListener("click", (e) => {
+      const hidden = document.body.classList.toggle("hide-ko");
+      e.currentTarget.classList.toggle("active", !hidden);
+      e.currentTarget.textContent = hidden ? "🇰🇷 한국어 힌트 OFF" : "🇰🇷 한국어 힌트 ON";
+    });
+
+    // =========================================================
+    // 5. Navigation
+    // =========================================================
+    function goToStep(stepNum) {
+      state.step = stepNum;
+      document.querySelectorAll(".stage-panel").forEach((p) => p.classList.remove("active"));
+      document.getElementById(`step-${stepNum}`).classList.add("active");
+
+      document.querySelectorAll(".step-tab").forEach((tab) => {
+        const s = Number(tab.dataset.step);
+        tab.classList.toggle("active", s === stepNum);
+      });
+
+      updateStepCompletionBadges();
+      if (stepNum === 5) renderSummary();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateStepCompletionBadges() {
+      const tabs = document.querySelectorAll(".step-tab");
+      tabs.forEach((tab) => {
+        const s = Number(tab.dataset.step);
+        let done = false;
+        if (s === 1 && state.explored.size === 6) done = true;
+        if (s === 2 && state.matched.size === 6) done = true;
+        if (s === 3 && state.clozeChecked && state.clozeCorrectCount === 6) done = true;
+        if (s === 4 && Object.keys(state.quizAnswers).length === 3 && state.detectedExprs.size >= 2) done = true;
+        tab.classList.toggle("done", done);
+      });
+    }
+
+    document.querySelectorAll(".step-tab").forEach((tab) => {
+      tab.addEventListener("click", () => goToStep(Number(tab.dataset.step)));
+    });
+
+    // =========================================================
+    // 6. Step 1: Read & Discover
+    // =========================================================
+    function renderStep1Checklist() {
+      const wrap = document.getElementById("exprChecklist");
+      wrap.innerHTML = "";
+      EXPRESSIONS.forEach((expr, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "mini-tag" + (state.explored.has(expr.id) ? " explored" : "");
+        btn.textContent = `${idx + 1}. ${expr.base}${state.explored.has(expr.id) ? " ✓" : ""}`;
+        btn.addEventListener("click", () => selectExpressionDetail(expr.id));
+        wrap.appendChild(btn);
+      });
+      document.getElementById("exploredCount").textContent = state.explored.size;
+      updateStepCompletionBadges();
+    }
+
+    function selectExpressionDetail(id) {
+      const expr = getExprById(id);
+      if (!expr) return;
+      state.explored.add(id);
+
+      document.querySelectorAll(".expr-chip").forEach((chip) => {
+        chip.classList.toggle("selected", chip.dataset.id === id);
+        if (state.explored.has(chip.dataset.id)) chip.classList.add("explored");
+      });
+
+      const detailCard = document.getElementById("detailCard");
+      detailCard.innerHTML = `
+        <div class="detail-top">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <span class="detail-word">${expr.base}</span>
+            ${expr.textForm !== expr.base ? `<span class="detail-form">본문 형태: ${expr.textForm}</span>` : ""}
+          </div>
+          <button class="pill-btn" type="button" id="speakExprBtn">🔊 발음 듣기</button>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <div class="detail-label">Meaning</div>
+            <div style="font-weight:700; font-size:15px;">${expr.enMeaning}</div>
+            <div class="ko-hint" style="margin-top:4px; color: var(--primary-dark); font-weight:700;">${expr.koMeaning}</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-label">Example Sentence</div>
+            <div style="font-size:15px;">${expr.example}</div>
+            <div class="ko-hint" style="margin-top:4px;">${expr.koExample}</div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("speakExprBtn").addEventListener("click", () => {
+        speakText(`${expr.base}. ${expr.example}`);
+      });
+
+      renderStep1Checklist();
+    }
+
+    document.querySelectorAll(".expr-chip").forEach((chip) => {
+      chip.addEventListener("click", () => selectExpressionDetail(chip.dataset.id));
+    });
+
+    document.getElementById("listenPassageBtn").addEventListener("click", () => {
+      speakText(PASSAGE_TEXT);
+    });
+
+    // =========================================================
+    // 7. Step 2: Meaning Match
+    // =========================================================
+    let shuffledRight = [];
+
+    function initMatchGame() {
+      state.matched.clear();
+      state.selectedLeft = null;
+      state.selectedRight = null;
+      shuffledRight = shuffle(EXPRESSIONS);
+      renderMatchGame();
+    }
+
+    function renderMatchGame() {
+      const leftWrap = document.getElementById("matchLeft");
+      const rightWrap = document.getElementById("matchRight");
+      leftWrap.innerHTML = "";
+      rightWrap.innerHTML = "";
+
+      EXPRESSIONS.forEach((expr) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-item expr";
+        if (state.matched.has(expr.id)) btn.classList.add("matched");
+        if (state.selectedLeft === expr.id) btn.classList.add("selected");
+        btn.textContent = state.matched.has(expr.id) ? `${expr.base} ✓` : expr.base;
+        btn.disabled = state.matched.has(expr.id);
+        btn.addEventListener("click", () => {
+          state.selectedLeft = expr.id;
+          checkMatchPair();
+        });
+        leftWrap.appendChild(btn);
+      });
+
+      shuffledRight.forEach((expr) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "match-item";
+        if (state.matched.has(expr.id)) btn.classList.add("matched");
+        if (state.selectedRight === expr.id) btn.classList.add("selected");
+        btn.disabled = state.matched.has(expr.id);
+        btn.innerHTML = `
+          <div>${expr.enMeaning}</div>
+          <div class="ko-hint" style="font-size:12.5px; margin-top:2px;">(${expr.koMeaning})</div>
+        `;
+        btn.addEventListener("click", () => {
+          state.selectedRight = expr.id;
+          checkMatchPair();
+        });
+        rightWrap.appendChild(btn);
+      });
+
+      document.getElementById("matchScore").textContent = state.matched.size;
+      updateStepCompletionBadges();
+    }
+
+    function checkMatchPair() {
+      renderMatchGame();
+      if (!state.selectedLeft || !state.selectedRight) return;
+
+      if (state.selectedLeft === state.selectedRight) {
+        state.matched.add(state.selectedLeft);
+        state.selectedLeft = null;
+        state.selectedRight = null;
+        renderMatchGame();
+        if (state.matched.size === 6) {
+          showToast("🎉 6개 표현 매칭 완료! Step 3으로 넘어가 볼까요?");
+        }
+      } else {
+        const wrongLeft = state.selectedLeft;
+        const wrongRight = state.selectedRight;
+        document.querySelectorAll("#matchLeft .match-item, #matchRight .match-item").forEach((el) => {
+          if (el.classList.contains("selected")) el.classList.add("wrong");
+        });
+        setTimeout(() => {
+          if (state.selectedLeft === wrongLeft && state.selectedRight === wrongRight) {
+            state.selectedLeft = null;
+            state.selectedRight = null;
+            renderMatchGame();
+          }
+        }, 420);
+      }
+    }
+
+    document.getElementById("resetMatchBtn").addEventListener("click", initMatchGame);
+
+    // =========================================================
+    // 8. Step 3: Context Cloze
+    // =========================================================
+    function renderCloze() {
+      const bank = document.getElementById("wordBank");
+      bank.innerHTML = "";
+      const usedValues = new Set(Object.values(state.clozeAnswers));
+
+      EXPRESSIONS.forEach((expr) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bank-chip";
+        if (state.selectedBankId === expr.id) btn.classList.add("selected");
+        if (usedValues.has(expr.id)) btn.classList.add("used");
+        btn.textContent = expr.base;
+        btn.addEventListener("click", () => {
+          if (state.activeBlankId) {
+            assignCloze(state.activeBlankId, expr.id);
+            state.activeBlankId = null;
+            state.selectedBankId = null;
+          } else {
+            state.selectedBankId = state.selectedBankId === expr.id ? null : expr.id;
+          }
+          renderCloze();
+        });
+        bank.appendChild(btn);
+      });
+
+      const list = document.getElementById("clozeList");
+      list.innerHTML = "";
+
+      CLOZE_ITEMS.forEach((item, idx) => {
+        const chosenId = state.clozeAnswers[item.id];
+        const chosenExpr = chosenId ? getExprById(chosenId) : null;
+        const isCorrect = state.clozeChecked && chosenId === item.answer;
+        const isWrong = state.clozeChecked && chosenId !== item.answer;
+
+        const card = document.createElement("div");
+        card.className = "cloze-item" + (isCorrect ? " correct" : isWrong ? " incorrect" : "");
+
+        const blankText = chosenExpr ? chosenExpr.base : "___________";
+
+        card.innerHTML = `
+          <div class="cloze-sentence">
+            <strong>${idx + 1}.</strong> ${item.before}
+            <span class="blank-slot ${chosenExpr ? "filled" : ""} ${state.activeBlankId === item.id ? "active-blank" : ""}" data-cid="${item.id}">${blankText}</span>
+            ${item.after}
+          </div>
+          <div class="cloze-meta">
+            <span class="ko-hint">힌트: ${item.koHint}</span>
+            ${
+              state.clozeChecked
+                ? isCorrect
+                  ? `<span class="feedback-text ok">✓ 정답! ${item.explain}</span>`
+                  : `<span class="feedback-text err">✗ 다시 생각해 보세요! (정답 힌트: ${item.koHint})</span>`
+                : ""
+            }
+          </div>
+        `;
+
+        const slot = card.querySelector(".blank-slot");
+        slot.addEventListener("click", () => {
+          if (state.selectedBankId) {
+            assignCloze(item.id, state.selectedBankId);
+            state.selectedBankId = null;
+            state.activeBlankId = null;
+          } else if (state.clozeAnswers[item.id]) {
+            delete state.clozeAnswers[item.id];
+            state.clozeChecked = false;
+          } else {
+            state.activeBlankId = state.activeBlankId === item.id ? null : item.id;
+          }
+          renderCloze();
+        });
+
+        list.appendChild(card);
+      });
+
+      document.getElementById("clozeScore").textContent = state.clozeCorrectCount;
+      updateStepCompletionBadges();
+    }
+
+    function assignCloze(clozeId, exprId) {
+      // Remove duplicate usage of the same expression in another blank
+      Object.keys(state.clozeAnswers).forEach((k) => {
+        if (state.clozeAnswers[k] === exprId) delete state.clozeAnswers[k];
+      });
+      state.clozeAnswers[clozeId] = exprId;
+      state.clozeChecked = false;
+    }
+
+    document.getElementById("checkClozeBtn").addEventListener("click", () => {
+      let correct = 0;
+      CLOZE_ITEMS.forEach((item) => {
+        if (state.clozeAnswers[item.id] === item.answer) correct++;
+      });
+      state.clozeChecked = true;
+      state.clozeCorrectCount = correct;
+      renderCloze();
+      if (correct === 6) {
+        showToast("🌟 6문항 모두 정답입니다!");
+      } else {
+        showToast(`${correct}/6 정답! 빨간색 문장의 빈칸을 다시 눌러 고쳐 보세요.`);
+      }
+    });
+
+    // =========================================================
+    // 9. Step 4: Situation Quiz & Writing
+    // =========================================================
+    function renderSituationQuiz() {
+      const wrap = document.getElementById("situationQuiz");
+      wrap.innerHTML = "";
+
+      SITUATION_QUIZ.forEach((q) => {
+        const chosenIdx = state.quizAnswers[q.id];
+        const card = document.createElement("div");
+        card.className = "quiz-card";
+
+        card.innerHTML = `
+          <div class="quiz-q">${q.prompt}</div>
+          <div class="ko-hint" style="margin-bottom: 10px;">${q.koPrompt}</div>
+          <div class="choice-list"></div>
+          <div class="feedback-area" style="margin-top: 8px;"></div>
+        `;
+
+        const choiceWrap = card.querySelector(".choice-list");
+        q.options.forEach((opt, idx) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "choice-btn";
+          btn.textContent = opt.text;
+
+          if (chosenIdx !== undefined) {
+            if (idx === chosenIdx && opt.correct) btn.classList.add("correct");
+            if (idx === chosenIdx && !opt.correct) btn.classList.add("wrong");
+            if (idx !== chosenIdx && opt.correct && !q.options[chosenIdx].correct) {
+              btn.classList.add("correct");
+            }
+          }
+
+          btn.addEventListener("click", () => {
+            state.quizAnswers[q.id] = idx;
+            renderSituationQuiz();
+            updateStepCompletionBadges();
+          });
+          choiceWrap.appendChild(btn);
+        });
+
+        if (chosenIdx !== undefined) {
+          const isRight = q.options[chosenIdx].correct;
+          card.querySelector(".feedback-area").innerHTML = isRight
+            ? `<span class="feedback-text ok">✓ 정확해요! ${q.explain}</span>`
+            : `<span class="feedback-text err">✗ 아쉬워요. ${q.explain}</span>`;
+        }
+
+        wrap.appendChild(card);
+      });
+    }
+
+    function updateWritingDetection() {
+      const text = document.getElementById("writingInput").value;
+      state.writingText = text;
+      state.detectedExprs.clear();
+
+      const wrap = document.getElementById("writingBadges");
+      wrap.innerHTML = "";
+
+      EXPRESSIONS.forEach((expr) => {
+        const found = expr.regex.test(text);
+        if (found) state.detectedExprs.add(expr.id);
+        const badge = document.createElement("span");
+        badge.className = "used-badge" + (found ? " detected" : "");
+        badge.textContent = found ? `${expr.base} ✓` : expr.base;
+        wrap.appendChild(badge);
+      });
+
+      updateStepCompletionBadges();
+    }
+
+    document.getElementById("writingInput").addEventListener("input", updateWritingDetection);
+
+    document.querySelectorAll(".starter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const ta = document.getElementById("writingInput");
+        const starter = btn.dataset.starter;
+        ta.value = ta.value.trim() ? `${ta.value.trim()} ${starter}` : starter;
+        ta.focus();
+        updateWritingDetection();
+      });
+    });
+
+    // =========================================================
+    // 10. Step 5: Summary
+    // =========================================================
+    function getQuizCorrectCount() {
+      let c = 0;
+      SITUATION_QUIZ.forEach((q) => {
+        const idx = state.quizAnswers[q.id];
+        if (idx !== undefined && q.options[idx].correct) c++;
+      });
+      return c;
+    }
+
+    function renderSummary() {
+      const quizCorrect = getQuizCorrectCount();
+      const totalPractice = state.matched.size + state.clozeCorrectCount + quizCorrect;
+
+      document.getElementById("sumExplored").textContent = `${state.explored.size}/6`;
+      document.getElementById("sumPractice").textContent = `${totalPractice}/15`;
+      document.getElementById("sumUsed").textContent = `${state.detectedExprs.size}/6`;
+
+      const vocabWrap = document.getElementById("summaryVocabList");
+      vocabWrap.innerHTML = "";
+      EXPRESSIONS.forEach((expr, i) => {
+        const row = document.createElement("div");
+        row.style.cssText =
+          "display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 14px; background:var(--surface-soft); border:1px solid var(--border); border-radius:10px; font-size:14px;";
+        row.innerHTML = `
+          <div><strong>${i + 1}. ${expr.base}</strong> — ${expr.enMeaning} <span class="ko-hint">(${expr.koMeaning})</span></div>
+          <div style="font-size:12.5px; font-weight:700; color:${state.detectedExprs.has(expr.id) ? "var(--primary-dark)" : "var(--muted)"};">
+            ${state.detectedExprs.has(expr.id) ? "내 글에 사용함 ✓" : "탐색 " + (state.explored.has(expr.id) ? "완료 ✓" : "미완료")}
+          </div>
+        `;
+        vocabWrap.appendChild(row);
+      });
+
+      const preview = document.getElementById("summaryWriting");
+      preview.textContent = state.writingText.trim()
+        ? state.writingText.trim()
+        : "(아직 작성된 문장이 없습니다. Step 4에서 나만의 친환경 계획을 써 보세요!)";
+    }
+
+    document.getElementById("copySummaryBtn").addEventListener("click", () => {
+      const quizCorrect = getQuizCorrectCount();
+      const usedList = [...state.detectedExprs].map((id) => getExprById(id).base).join(", ") || "없음";
+      const summaryText =
+        `[Starting a Recycling Project - 학습 결과]\n` +
+        `- Step 1 표현 탐색: ${state.explored.size}/6\n` +
+        `- Step 2 의미 매칭: ${state.matched.size}/6\n` +
+        `- Step 3 빈칸 채우기: ${state.clozeCorrectCount}/6\n` +
+        `- Step 4 상황 퀴즈: ${quizCorrect}/3\n` +
+        `- 영작에 사용한 표현: ${usedList}\n` +
+        `- My Mini Eco-Plan:\n${state.writingText.trim() || "(미작성)"}`;
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(summaryText).then(() => {
+          showToast("📋 학습 결과가 클립보드에 복사되었습니다!");
+        });
+      } else {
+        showToast("복사 기능을 지원하지 않는 환경입니다.");
+      }
+    });
+
+    document.getElementById("restartAllBtn").addEventListener("click", () => {
+      state.explored.clear();
+      state.clozeAnswers = {};
+      state.clozeChecked = false;
+      state.clozeCorrectCount = 0;
+      state.quizAnswers = {};
+      state.writingText = "";
+      state.detectedExprs.clear();
+      state.secondsLeft = 600;
+      state.timerRunning = true;
+      document.getElementById("timerToggleBtn").textContent = "일시정지";
+      document.getElementById("writingInput").value = "";
+      document.querySelectorAll(".expr-chip").forEach((c) => c.classList.remove("selected", "explored"));
+      document.getElementById("detailCard").innerHTML =
+        `<div style="color: var(--muted); font-size: 14.5px; text-align: center; padding: 10px 0;">👆 위 지문에서 강조된 표현을 클릭하면 뜻과 예문이 여기에 나타납니다.</div>`;
+
+      updateTimerUI();
+      renderStep1Checklist();
+      initMatchGame();
+      renderCloze();
+      renderSituationQuiz();
+      updateWritingDetection();
+      goToStep(1);
+      showToast("🔄 처음 상태로 초기화되었습니다.");
+    });
+
+    // =========================================================
+    // 11. Initialize App
+    // =========================================================
+    updateTimerUI();
+    renderStep1Checklist();
+    initMatchGame();
+    renderCloze();
+    renderSituationQuiz();
+    updateWritingDetection();
+  </script>
+</body>
+</html>
